@@ -1,1 +1,47 @@
 # dashboard-conector-fiscal
+
+Painel de acompanhamento das sprints: https://lemgsp1918.github.io/dashboard-conector-fiscal/
+
+```
+Azure DevOps → rotina do Claude → dados.json (este repositório) → dashboard
+```
+
+| Arquivo | Função |
+|---|---|
+| `index.html` | A dashboard. Lê `dados.json` ao abrir e nos botões "Atualizar". |
+| `dados.json` | Dados atuais, histórico e data da última atualização. Gerado; não edite à mão. |
+| `tools/gerar_dados.py` | Calcula os indicadores e grava `dados.json`. Só usa a biblioteca padrão do Python 3.9+. |
+
+## Atualizar os dados
+
+A rotina do Claude faz tudo: lê o Azure DevOps, monta um `entrada.json` fora do repositório, gera, publica e confere a página.
+A parte que roda aqui é:
+
+```
+git pull --ff-only
+python tools/gerar_dados.py CAMINHO/entrada.json
+git add dados.json
+git commit -m "Dados da sprint"
+git push
+```
+
+O formato do `entrada.json` está no início de `tools/gerar_dados.py`. Se alguma validação falhar, nada é gravado.
+O GitHub Pages leva cerca de um minuto para publicar.
+
+## Valores informados por pessoas
+
+Não há regra que os calcule a partir do Azure DevOps. Informe o valor à rotina, que o grava pela chave `manuais`:
+Cycle Time, Lead Time, Indicadores de Produto, Features (lista e progresso), Capacidade, Alertas_Status e Config (limites e feriados).
+
+```json
+"manuais": { "CycleTime": { "Dez": [8] }, "Features": { "1234": ["Título", "Em Desenvolvimento", 40, ""] } }
+```
+
+## Regras
+
+- O histórico (Snapshots, Velocity, Cycle Time, Lead Time) vem do `dados.json` anterior. Não apague o arquivo.
+- Horas Planejadas é a soma atual das estimativas dos itens da sprint. Itens em "Removido" ficam fora da base e das contas; os IDs vão em `removidos_ignorados`.
+- Dia útil sem execução fica sem ponto no burndown: a medição de um dia passado não é recriada.
+- O repositório é público. O gerador remove e-mails e recusa gravar se sobrar algum; termos a esconder vão em `ocultar`.
+- Nos títulos, a marcação entre colchetes que não esteja em `MARCACOES` (no gerador) vira `[cliente]`: é onde o time escreve o nome do cliente.
+- Para testar no computador: `python -m http.server` e abra `http://localhost:8000`.
