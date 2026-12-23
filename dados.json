@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-22T18:27:06-03:00",
+  "atualizado_em": "2026-12-23T11:43:31-03:00",
   "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
   "nao_atualizados": [],
   "removidos_ignorados": [10304, 10421, 10422, 10423, 10424, 10425, 10426],
@@ -12,20 +12,20 @@
       ["Link Azure DevOps", "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_sprints/taskboard/4TaxCloudFiscal%20-%20Conector/Produto%20Fiscal%20Brasil/Conector%204TaxCloud%20Fiscal/2026/FCA1.26.12.2", "URL do board da sprint"],
       ["Data Início", "2026-12-17", "AAAA-MM-DD"],
       ["Data Fim", "2026-12-29", "AAAA-MM-DD"],
-      ["Dia Atual", 4, "Dia corrido dentro da sprint"],
+      ["Dia Atual", 5, "Dia corrido dentro da sprint"],
       ["Total de Dias", 8, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 0, "Total de impedimentos ativos"],
       ["A Fazer (qtd.)", 7, "Itens no status To Do"],
-      ["Em Andamento (qtd.)", 9, "Itens em progresso"],
-      ["Concluído (qtd.)", 13, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 52.5, "Horas apontadas até o momento"],
+      ["Em Andamento (qtd.)", 8, "Itens em progresso"],
+      ["Concluído (qtd.)", 14, "Itens finalizados na sprint"],
+      ["Horas Trabalhadas", 55.5, "Horas apontadas até o momento"],
       ["Horas Planejadas", 96, "Capacidade planejada da sprint"],
-      ["% Tempo Decorrido", "50,0%", "Calculado automaticamente"],
+      ["% Tempo Decorrido", "62,5%", "Calculado automaticamente"],
       ["Total de Itens", 29, "Soma automática"],
       ["% A Fazer", "24,1%", "Calculado automaticamente"],
-      ["% Em Andamento", "31,0%", "Calculado automaticamente"],
-      ["% Concluído", "44,8%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "54,7%", "Calculado automaticamente"]
+      ["% Em Andamento", "27,6%", "Calculado automaticamente"],
+      ["% Concluído", "48,3%", "Calculado automaticamente"],
+      ["% Horas Utilizadas", "57,8%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"]
@@ -36,7 +36,7 @@
       ["D2", 60.0, "", ""],
       ["D3", 50.0, "", ""],
       ["D4", 40.0, 41, 1],
-      ["D5", 30.0, "", ""],
+      ["D5", 30.0, 39, 9],
       ["D6", 20.0, "", ""],
       ["D7", 10.0, "", ""],
       ["D8", 0.0, "", ""]
@@ -47,7 +47,7 @@
       ["FCA.26.10.2", 119, 132, 0, 22.5, 154.5, "130%"],
       ["FCA.26.10.3", 80, 17, 0, 36, 53, "66%"],
       ["FCA.26.11.2", 85, 45, 0, 6, 51, "60%"],
-      ["FCA1.26.12.2", 96, 52.5, 0, 11, 63.5, "66%"]
+      ["FCA1.26.12.2", 96, 55.5, 0, 9, 64.5, "67%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -69,7 +69,7 @@
       ["Bugs", 0],
       ["Em Refinamento", 1],
       ["Aguardando Homologação", 9],
-      ["Aguardando Deploy PRD", 8]
+      ["Aguardando Deploy PRD", 7]
     ],
     "Indicadores de Produto": [
       ["Indicador", "Valor Atual", "Meta", "Unidade"],
@@ -95,7 +95,7 @@
       [10075, "6. Descobrir alterações automaticamente e recuperar pendências", "Task", "To do", "Joao Lopes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 9767, 4, "", 4, "Backend", "2026-12-04 07:54", "", "", "2026-12-04", "2026-12-16 14:04", ""],
       [10083, "[cliente] 4TAXCLOUD FISCAL: Parceiro de Negócio não encontrado - Monitor de Documentos Contábeis (Conector)", "User Story", "Concluído", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", "", "", "", "", "", "2026-12-04 15:30", "2026-12-04 15:52", "2026-12-17 12:01", "2026-12-17", "2026-12-17 12:01", ""],
       [10266, "Entendimento + Estimativa", "Task", "Concluído", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10083, 2, 4, 0, "Backend", "2026-12-10 14:52", "2026-12-15 13:44", "2026-12-17 09:48", "2026-12-17", "2026-12-18 13:18", ""],
-      [10286, "[cliente] Erro de valor do IPI", "User Story", "Aguardando Aprovação PRD", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", "", "", "", "", "", "2026-12-14 11:03", "2026-12-14 11:32", "", "2026-12-14", "2026-12-21 10:16", ""],
+      [10286, "[cliente] Erro de valor do IPI", "User Story", "Concluído", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", "", "", "", "", "", "2026-12-14 11:03", "2026-12-14 11:32", "2026-12-23 08:22", "2026-12-14", "2026-12-23 08:22", ""],
       [10292, "[cliente] 4TaxCloud Fiscal: Disponibilização de contas contábeis não associadas à hierarquia no Monitor de Contas Contábeis - Conector", "User Story", "Em Desenvolvimento", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", "", "", "", "", "", "2026-12-14 18:04", "2026-12-14 18:06", "", "2026-12-17", "2026-12-22 13:37", ""],
       [10296, "[cliente] 4TaxCloud Fiscal: Adequar regra do valor do ICMS para CFOPs específicos – NF e NFe", "User Story", "Concluído", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", "", "", "", "", "", "2026-12-14 19:04", "2026-12-15 10:08", "2026-12-18 12:54", "2026-12-17", "2026-12-18 12:54", ""],
       [10300, "[cliente] - Melhoria Integração Chave eletrônica completa NFe / NFSe pelo Inbound", "User Story", "Aguardando Validação HOM", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", "", "", "", "", "", "2026-12-15 13:05", "2026-12-15 13:07", "", "2026-12-17", "2026-12-21 20:38", ""],
@@ -108,7 +108,7 @@
       [10344, "L2.03: Nova tentativa única da nota de saída cancelada em Falha de integração ou Resultado desconhecido com id", "Task", "Concluído", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10066, 3, "", 0, "Backend", "2026-12-17 00:22", "2026-12-17 03:20", "2026-12-20 23:59", "2026-12-17", "2026-12-21 19:56", ""],
       [10345, "L2.04: Nova tentativa única da nota de saída cancelada que nunca chegou ao ORBIT e Resultado desconhecido na consulta do lote", "Task", "Concluído", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10066, 3, "", 0, "Backend", "2026-12-17 00:22", "2026-12-17 03:54", "2026-12-20 23:59", "2026-12-17", "2026-12-21 19:57", ""],
       [10346, "L2.05: Migração temporária das notas de entrada canceladas e ainda ativas no ORBIT", "Task", "Concluído", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10066, 2, "", 0, "Backend", "2026-12-17 00:22", "2026-12-17 03:00", "2026-12-20 23:59", "2026-12-17", "2026-12-21 19:57", ""],
-      [10411, "Atualização nos ambientes de DEV, HOM E PRD", "Task", "Em Andamento", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10286, 6, 4, 2, "Backend", "2026-12-18 14:05", "2026-12-18 14:05", "", "2026-12-18", "2026-12-18 14:06", ""],
+      [10411, "Atualização nos ambientes de DEV, HOM E PRD", "Task", "Concluído", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10286, 6, 7, 0, "Backend", "2026-12-18 14:05", "2026-12-18 14:05", "2026-12-23 08:22", "2026-12-18", "2026-12-23 08:22", ""],
       [10427, "01: Ponto de extensão da chave de acesso no 4tax-Fiscal", "Task", "Em Testes Técnicos", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10300, 1, 1, 0, "Backend", "2026-12-21 03:33", "2026-12-21 04:09", "", "2026-12-21", "2026-12-22 00:56", ""],
       [10428, "02: Chave de acesso do documento fiscal no tax_document", "Task", "Em Testes Técnicos", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10300, 0.5, 0.5, 0, "Backend", "2026-12-21 03:33", "2026-12-21 04:09", "", "2026-12-21", "2026-12-22 00:56", ""],
       [10429, "03: v020 como versão padrão da API", "Task", "Em Testes Técnicos", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10300, 0.5, 0.5, 0, "Backend", "2026-12-21 03:33", "2026-12-21 04:09", "", "2026-12-21", "2026-12-22 00:56", ""],
@@ -126,7 +126,8 @@
     "Snapshots": [
       ["Data", "Sprint", "Estimado (h)", "Concluído (h)", "Restante (h)", "Itens no Escopo", "Itens Concluídos"],
       ["2026-12-17", "FCA1.26.12.2", 70, 12, 61, 8, 1],
-      ["2026-12-22", "FCA1.26.12.2", 96, 52.5, 41, 8, 3]
+      ["2026-12-22", "FCA1.26.12.2", 96, 52.5, 41, 8, 3],
+      ["2026-12-23", "FCA1.26.12.2", 96, 55.5, 39, 8, 4]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
