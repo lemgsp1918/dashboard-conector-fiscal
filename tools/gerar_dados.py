@@ -13,12 +13,14 @@ entrada.json (caminhos relativos à pasta do próprio entrada.json):
   "ids": [ids na ordem da query da sprint],
   "itens": ["lote1.txt", ...],           saída bruta de wit_work_item get_batch (com ou sem cabeçalho)
   "impedimentos": [ids],                 itens da sprint com Custom.Impedimento = True
+  "folgas_time": ["AAAA-MM-DD"],         days off do time na sprint; sem o campo, valem os da última leitura (opcional)
   "impedidos_desde": {"id": "AAAA-MM-DD"},                                     (opcional)
   "indicadores": {"Bugs": 0, ...},       contagens das Shared Queries; omita a que falhar
   "features": ["features.txt"],          saída bruta de get_batch das features já listadas (opcional)
   "ocultar": ["Nome de cliente"],        termos trocados por [cliente] nos títulos (opcional); além deles,
                                          toda marcação entre colchetes fora de MARCACOES é trocada
-  "manuais": {"CycleTime": {"Dez": [54]}}  (opcional)
+  "motivos_carryover": {"10012": "Dependência"},   motivo por ID; texto vazio apaga (opcional)
+  "manuais": {"CycleTime": {"Dez": [54]}, "Sprint": {"Horas Planejadas": [324]}}  (opcional)
 }
 """
 import argparse
@@ -34,16 +36,18 @@ BOARD = ORG + "_sprints/taskboard/4TaxCloudFiscal%20-%20Conector/"
 ABAS = ["Sprint", "Impedimentos", "Burndown", "Velocity", "CycleTime", "LeadTime", "Outros Indicadores",
         "Indicadores de Produto", "Features", "Itens", "Dependencias", "Snapshots", "Config", "Capacidade",
         "Alertas_Status"]
-MANUAIS = {"Velocity", "CycleTime", "LeadTime", "Indicadores de Produto", "Features", "Config",
+MANUAIS = {"Sprint", "Velocity", "CycleTime", "LeadTime", "Indicadores de Produto", "Features", "Config",
            "Capacidade", "Alertas_Status"}
 CAB_ITENS = ["ID", "Título", "Tipo", "Estado", "Responsável", "Equipe", "Sprint", "ID Pai", "Estimativa Original (h)",
              "Trabalho Concluído (h)", "Trabalho Restante (h)", "Atividade", "Data Criação", "Data Início",
-             "Data Conclusão", "Data Entrada na Sprint", "Última Atualização", "Link"]
+             "Data Conclusão", "Data Entrada na Sprint", "Última Atualização", "Link", "Acordo da Sprint",
+             "Data Mudança de Estado", "Prioridade", "Sprints Anteriores", "Motivo do Carry-over"]
 OUTROS = ["Impedimentos Fora da Sprint", "Bugs", "Em Refinamento", "Aguardando Homologação", "Aguardando Deploy PRD"]
 TIPOS_TRABALHO = {"task", "bug"}
 A_FAZER = {"to do"}
 ANDAMENTO = {"em andamento", "revisão técnica", "em testes técnicos"}
 CONCLUIDO = {"concluído", "removed"}
+ENCERRADO = CONCLUIDO | {"removido"}  # não gera carry-over
 IGNORADOS = {"removido"}  # decisão do dono (2026-12-22): não entram na base, então não somam horas nem itens
 # Neste time o título começa com o cliente entre colchetes. Só estas marcações ficam públicas.
 MARCACOES = {"todos", "front", "front-end", "frontend", "back", "back-end", "backend", "qa", "dev", "test", "teste",
@@ -110,6 +114,15 @@ def mapa(linhas):
     return {l[0]: l[1] for l in linhas[1:] if l and l[0] != ""}
 
 
+def sprints_anteriores(velho, atual):
+    """Na virada, acrescenta a sprint anterior aos itens que não foram encerrados nela."""
+    if not velho:
+        return ""
+    if velho[6] == atual or velho[3].lower() in ENCERRADO:
+        return velho[21]
+    return "; ".join(x for x in (velho[21], velho[6]) if x)
+
+
 def aplicar_manuais(abas, manuais):
     for aba, linhas in manuais.items():
         if aba not in MANUAIS:
@@ -135,13 +148,25 @@ def gerar(ent, ant, base="."):
         t = t.replace("[[cliente]]", "[cliente]")
         return COLCHETES.sub(lambda m: m[0] if m[1].strip().lower() in MARCACOES else "[cliente]", t)
 
-    aplicar_manuais(abas, {k: v for k, v in manuais.items() if k != "Velocity"})
+    aplicar_manuais(abas, {k: v for k, v in manuais.items() if k not in ("Sprint", "Velocity")})
 
     it = ent["iteracao"]
     nome = it["name"]
     ini, fim = date.fromisoformat(it["startDate"][:10]), date.fromisoformat(it["finishDate"][:10])
     cfg = mapa(abas["Config"])
     feriados = set(re.findall(r"\d{4}-\d{2}-\d{2}", str(cfg.get("Feriados", ""))))
+    # Days off do time (ADO) entram em Feriados. Guarda-se quais vieram do ADO para que um day off cancelado saia
+    # da lista sem apagar os feriados cadastrados pelo dono nem os days off de sprints anteriores.
+    folgas = set(ant.get("folgas_time", []))
+    if "folgas_time" in ent:
+        desta = {f for f in folgas if ini.isoformat() <= f <= fim.isoformat()}
+        feriados -= desta
+        novas = set(ent["folgas_time"]) - feriados
+        folgas = (folgas - desta) | novas
+        feriados |= novas
+        for l in abas["Config"][1:]:
+            if l[0] == "Feriados":
+                l[1] = ";".join(sorted(feriados))
     uteis = dias_uteis(ini, fim, feriados)
     for l in abas["Config"][1:]:
         if l[0] == "Data início da sprint":
@@ -160,7 +185,11 @@ def gerar(ent, ant, base="."):
     ids = [i for i in ids if i not in ignorados]
     if not ids:
         raise Erro("todos os itens da sprint estão removidos")
-    antes = {l[0]: l for l in abas["Itens"][1:]}
+    antes = {l[0]: l + [""] * (len(CAB_ITENS) - len(l)) for l in abas["Itens"][1:]}
+    motivos = ent.get("motivos_carryover", {})
+    estranhos = set(motivos) - {str(i) for i in ids}
+    if estranhos:
+        raise Erro(f"motivos_carryover com itens fora da sprint: {sorted(estranhos)}")
     itens = []
     for i in ids:
         f = brutos[i]
@@ -177,7 +206,10 @@ def gerar(ent, ant, base="."):
             data_hora(f.get("Microsoft.VSTS.Common.ActivatedDate")), data_hora(f.get("Microsoft.VSTS.Common.ClosedDate")),
             # item já conhecido mantém a data; item novo entra no início da sprint ou, se posterior, na criação
             velho[15] if velho else max(criado[:10], ini.isoformat()),
-            data_hora(f.get("System.ChangedDate")), velho[17] if velho else ""])
+            data_hora(f.get("System.ChangedDate")), velho[17] if velho else "",
+            f.get("Custom.AcordodaSprint", ""), data_hora(f.get("Microsoft.VSTS.Common.StateChangeDate")),
+            f.get("Microsoft.VSTS.Common.StackRank", ""), sprints_anteriores(velho, nome),
+            motivos.get(str(i), velho[22] if velho else "")])
     abas["Itens"] = [CAB_ITENS] + itens
 
     trabalho = [l for l in itens if l[2].lower() in TIPOS_TRABALHO]
@@ -195,7 +227,10 @@ def gerar(ent, ant, base="."):
             [l for l in abas["Snapshots"][1:] if (l[0], l[1]) != (linha[0], nome)] + [linha])
 
     # ---- Sprint
-    planejado = soma(itens, 8)  # neste time, Horas Planejadas é a soma atual das estimativas
+    sp_ant = mapa(abas["Sprint"])
+    nova = sp_ant.get("Nome da Sprint") != nome
+    planejado = estimado if nova else sp_ant["Horas Planejadas"]
+    planejado = manuais.get("Sprint", {}).get("Horas Planejadas", [planejado])[0]
     dia = 0 if hoje < ini else len([d for d in uteis if d <= hoje])
     fazer, andam, feito = conta(A_FAZER), conta(ANDAMENTO), conta(CONCLUIDO)
     total, horas = fazer + andam + feito, soma(itens, 9)
@@ -264,7 +299,7 @@ def gerar(ent, ant, base="."):
     novo_json = {
         "versao": 1, "atualizado_em": agora.isoformat(timespec="seconds"), "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
         "nao_atualizados": sorted(set(OUTROS) - set(ent.get("indicadores", {}))) + ([] if feats or not abas["Features"][1:] else ["Features"]),
-        "removidos_ignorados": ignorados, "impedidos_desde": desde, "abas": {a: abas[a] for a in ABAS}}
+        "removidos_ignorados": ignorados, "impedidos_desde": desde, "folgas_time": sorted(folgas), "abas": {a: abas[a] for a in ABAS}}
     validar(novo_json, ant, ids)
     return novo_json
 
@@ -327,8 +362,8 @@ def main():
     for k, v in novo["abas"]["Outros Indicadores"][1:]:
         print(f"  {k}: {v}")
     print("  Última medição:", novo["abas"]["Snapshots"][-1])
-    print("  Itens novos:", sorted(ids_n - ids_a), "| saíram:", sorted(ids_a - ids_n))
     print("  Removidos, fora das contas:", novo["removidos_ignorados"] or "nenhum")
+    print("  Itens novos:", sorted(ids_n - ids_a), "| saíram:", sorted(ids_a - ids_n))
     print("  Não atualizados nesta execução:", novo["nao_atualizados"] or "nenhum")
 
 
