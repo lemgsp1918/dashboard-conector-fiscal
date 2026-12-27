@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-25T14:58:36-03:00",
+  "atualizado_em": "2026-12-27T10:09:15-03:00",
   "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
   "nao_atualizados": [],
   "removidos_ignorados": [10304, 10421, 10422, 10423, 10424, 10425, 10426],
@@ -72,13 +72,14 @@
       ["Aguardando Deploy PRD", 7]
     ],
     "Indicadores de Produto": [
-      ["Indicador", "Valor Atual", "Meta", "Unidade"],
-      ["Percentual de Completude de Features", 0, 100, "%"],
-      ["Features Entregues no Trimestre", 0, 0, "itens"],
-      ["Atualizado em", "out. 2026", "", ""]
+      ["Indicador", "Valor Atual", "Meta", "Unidade", "Detalhe"],
+      ["Total de Features", 0, "", "", "0 concluídas, 0 em aberto"],
+      ["Percentual de Completude de Features", "", 100, "%", ""],
+      ["Features Entregues no Trimestre", 0, 0, "itens", ""],
+      ["Atualizado em", "out. 2026", "", "", ""]
     ],
     "Features": [
-      ["ID", "Título", "Status", "Progresso", "Link"]
+      ["ID", "Título", "Status", "Progresso", "Link", "Cards Encerrados", "Cards Total"]
     ],
     "Itens": [
       ["ID", "Título", "Tipo", "Estado", "Responsável", "Equipe", "Sprint", "ID Pai", "Estimativa Original (h)", "Trabalho Concluído (h)", "Trabalho Restante (h)", "Atividade", "Data Criação", "Data Início", "Data Conclusão", "Data Entrada na Sprint", "Última Atualização", "Link", "Acordo da Sprint", "Data Mudança de Estado", "Prioridade", "Sprints Anteriores", "Motivo do Carry-over"],

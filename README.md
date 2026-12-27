@@ -31,10 +31,10 @@ O GitHub Pages leva cerca de um minuto para publicar.
 ## Valores informados por pessoas
 
 Não há regra que os calcule a partir do Azure DevOps. Informe o valor à rotina, que o grava pela chave `manuais`:
-Cycle Time, Lead Time, Indicadores de Produto, Features (lista e progresso), Horas Planejadas, Motivo do Carry-over, Capacidade, Alertas_Status e Config (limites e feriados).
+Cycle Time, Lead Time, Features Entregues no Trimestre, Horas Planejadas, Motivo do Carry-over, Capacidade, Alertas_Status e Config (limites e feriados).
 
 ```json
-"manuais": { "CycleTime": { "Dez": [8] }, "Features": { "1234": ["Título", "Em Desenvolvimento", 40, ""] } }
+"manuais": { "CycleTime": { "Dez": [8] } }
 ```
 
 ## Regras
@@ -49,3 +49,7 @@ Cycle Time, Lead Time, Indicadores de Produto, Features (lista e progresso), Hor
 - O repositório é público. O gerador remove e-mails e recusa gravar se sobrar algum; termos a esconder vão em `ocultar`.
 - Nos títulos, a marcação entre colchetes que não esteja em `MARCACOES` (no gerador) vira `[cliente]`: é onde o time escreve o nome do cliente.
 - Para testar no computador: `python -m http.server` e abra `http://localhost:8000`.
+
+## Features (aba Produto)
+
+A atualização de hora em hora lê as Features da área do time e os cards filhos diretos. Completude da Feature = cards encerrados ÷ cards filhos, sem os removidos. Completude total = Features concluídas ÷ total. Não é informada à mão.
