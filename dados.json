@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-27T10:09:15-03:00",
+  "atualizado_em": "2026-12-27T10:22:11-03:00",
   "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
   "nao_atualizados": [],
   "removidos_ignorados": [10304, 10421, 10422, 10423, 10424, 10425, 10426],
@@ -75,8 +75,7 @@
       ["Indicador", "Valor Atual", "Meta", "Unidade", "Detalhe"],
       ["Total de Features", 0, "", "", "0 concluídas, 0 em aberto"],
       ["Percentual de Completude de Features", "", 100, "%", ""],
-      ["Features Entregues no Trimestre", 0, 0, "itens", ""],
-      ["Atualizado em", "out. 2026", "", "", ""]
+      ["Features Entregues no Trimestre", 0, 0, "itens", "4º trimestre de 2026 (out. a dez.)"]
     ],
     "Features": [
       ["ID", "Título", "Status", "Progresso", "Link", "Cards Encerrados", "Cards Total"]

@@ -31,7 +31,7 @@ O GitHub Pages leva cerca de um minuto para publicar.
 ## Valores informados por pessoas
 
 Não há regra que os calcule a partir do Azure DevOps. Informe o valor à rotina, que o grava pela chave `manuais`:
-Cycle Time, Lead Time, Features Entregues no Trimestre, Horas Planejadas, Motivo do Carry-over, Capacidade, Alertas_Status e Config (limites e feriados).
+Cycle Time, Lead Time, meta de Features Entregues no Trimestre, Horas Planejadas, Motivo do Carry-over, Capacidade, Alertas_Status e Config (limites e feriados).
 
 ```json
 "manuais": { "CycleTime": { "Dez": [8] } }
@@ -52,4 +52,4 @@ Cycle Time, Lead Time, Features Entregues no Trimestre, Horas Planejadas, Motivo
 
 ## Features (aba Produto)
 
-A atualização de hora em hora lê as Features da área do time e os cards filhos diretos. Completude da Feature = cards encerrados ÷ cards filhos, sem os removidos. Completude total = Features concluídas ÷ total. Não é informada à mão.
+A atualização de hora em hora lê as Features da área do time e os cards filhos diretos. Completude da Feature = cards encerrados ÷ cards filhos, sem os removidos. Completude total = Features concluídas ÷ total. Entregues no trimestre = concluídas com data de conclusão no trimestre atual. Só a meta é informada à mão.
