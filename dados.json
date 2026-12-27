@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-27T10:22:11-03:00",
+  "atualizado_em": "2026-12-27T10:46:51-03:00",
   "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
   "nao_atualizados": [],
   "removidos_ignorados": [10304, 10421, 10422, 10423, 10424, 10425, 10426],
@@ -164,9 +164,11 @@
     ],
     "Capacidade": [
       ["Pessoa", "Dedicação (%)", "Dias de Ausência"],
+      ["Camila Adrielle", 16.67, 0],
+      ["Daniel Nunes", 66.67, 0],
+      ["Douglas Januário", 0, 0],
       ["Joao Lopes", 66.67, 0],
-      ["Yann Silva", 66.67, 0],
-      ["Daniel Nunes", 66.67, 0]
+      ["Yann Silva", 66.67, 0]
     ],
     "Alertas_Status": [
       ["Chave", "Status", "Observação", "Responsável", "Data"],
