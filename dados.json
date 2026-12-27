@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-27T10:46:51-03:00",
+  "atualizado_em": "2026-12-27T11:00:32-03:00",
   "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
   "nao_atualizados": [],
   "removidos_ignorados": [10304, 10421, 10422, 10423, 10424, 10425, 10426],
@@ -121,7 +121,9 @@
       [10448, "03: Automatizar a revisão dos vínculos antes da exportação", "Task", "To do", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10292, 4.0, "", 4.0, "Backend", "2026-12-22 13:19", "", "", "2026-12-22", "2026-12-22 13:29", "", "", "2026-12-22 13:19", "", "", ""]
     ],
     "Dependencias": [
-      ["ID A", "Relação", "ID B"]
+      ["ID A", "Relação", "ID B"],
+      [10446, "Predecessor", 10447],
+      [10447, "Predecessor", 10448]
     ],
     "Snapshots": [
       ["Data", "Sprint", "Estimado (h)", "Concluído (h)", "Restante (h)", "Itens no Escopo", "Itens Concluídos"],
@@ -135,7 +137,7 @@
       ["Data início da sprint", "2026-12-17", "AAAA-MM-DD (se vazio, usa a aba Sprint)"],
       ["Data fim da sprint", "2026-12-29", "AAAA-MM-DD (se vazio, usa a aba Sprint)"],
       ["Estados concluídos", "done, closed, concluido, concluida, fechado, finalizado", "Separe por vírgula. Estados que significam \"pronto\"."],
-      ["Estados em andamento", "active, in progress, em andamento, em testes técnicos, revsão técnica, doing, em desenvolvimento, em teste, resolved", "Separe por vírgula."],
+      ["Estados em andamento", "active, in progress, em andamento, em testes técnicos, revisão técnica, doing, em desenvolvimento, em teste, resolved", "Separe por vírgula."],
       ["Estados não iniciados", "new, to do, todo, a fazer, approved, committed, proposed, aberto", "Separe por vírgula."],
       ["Tipos no fluxo", "user story, product backlog item, pbi, historia", "Tipos considerados em Lead/Cycle Time e Throughput."],
       ["Lead Time início", "criação", "\"criação\" (padrão) ou \"entrada na sprint\""],
