@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-27T12:09:00-03:00",
+  "atualizado_em": "2026-12-28T08:20:24-03:00",
   "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
   "nao_atualizados": [],
   "removidos_ignorados": [10304, 10421, 10422, 10423, 10424, 10425, 10426],
@@ -13,7 +13,7 @@
       ["Link Azure DevOps", "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_sprints/taskboard/4TaxCloudFiscal%20-%20Conector/Produto%20Fiscal%20Brasil/Conector%204TaxCloud%20Fiscal/2026/FCA1.26.12.2", "URL do board da sprint"],
       ["Data Início", "2026-12-17", "AAAA-MM-DD"],
       ["Data Fim", "2026-12-29", "AAAA-MM-DD"],
-      ["Dia Atual", 5, "Dia corrido dentro da sprint"],
+      ["Dia Atual", 6, "Dia corrido dentro da sprint"],
       ["Total de Dias", 7, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 0, "Total de impedimentos ativos"],
       ["A Fazer (qtd.)", 7, "Itens no status To Do"],
@@ -21,7 +21,7 @@
       ["Concluído (qtd.)", 14, "Itens finalizados na sprint"],
       ["Horas Trabalhadas", 66.5, "Horas apontadas até o momento"],
       ["Horas Planejadas", 70, "Capacidade planejada da sprint"],
-      ["% Tempo Decorrido", "71,4%", "Calculado automaticamente"],
+      ["% Tempo Decorrido", "85,7%", "Calculado automaticamente"],
       ["Total de Itens", 29, "Soma automática"],
       ["% A Fazer", "24,1%", "Calculado automaticamente"],
       ["% Em Andamento", "27,6%", "Calculado automaticamente"],
@@ -38,7 +38,7 @@
       ["D3", 46.7, "", ""],
       ["D4", 35.0, 41, 6],
       ["D5", 23.3, 39, 15.7],
-      ["D6", 11.7, "", ""],
+      ["D6", 11.7, 34, 22.3],
       ["D7", 0.0, "", ""]
     ],
     "Velocity": [
@@ -129,7 +129,8 @@
       ["Data", "Sprint", "Estimado (h)", "Concluído (h)", "Restante (h)", "Itens no Escopo", "Itens Concluídos"],
       ["2026-12-17", "FCA1.26.12.2", 70, 12, 61, 8, 1],
       ["2026-12-22", "FCA1.26.12.2", 96, 52.5, 41, 8, 3],
-      ["2026-12-23", "FCA1.26.12.2", 96, 55.5, 39, 8, 4]
+      ["2026-12-23", "FCA1.26.12.2", 96, 55.5, 39, 8, 4],
+      ["2026-12-28", "FCA1.26.12.2", 96, 66.5, 34, 8, 4]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
