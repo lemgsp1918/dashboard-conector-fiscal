@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-28T14:20:19-03:00",
+  "atualizado_em": "2026-12-29T08:10:04-03:00",
   "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
   "nao_atualizados": [],
   "removidos_ignorados": [10304, 10421, 10422, 10423, 10424, 10425, 10426],
@@ -13,20 +13,20 @@
       ["Link Azure DevOps", "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_sprints/taskboard/4TaxCloudFiscal%20-%20Conector/Produto%20Fiscal%20Brasil/Conector%204TaxCloud%20Fiscal/2026/FCA1.26.12.2", "URL do board da sprint"],
       ["Data Início", "2026-12-17", "AAAA-MM-DD"],
       ["Data Fim", "2026-12-29", "AAAA-MM-DD"],
-      ["Dia Atual", 6, "Dia corrido dentro da sprint"],
+      ["Dia Atual", 7, "Dia corrido dentro da sprint"],
       ["Total de Dias", 7, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 0, "Total de impedimentos ativos"],
-      ["A Fazer (qtd.)", 7, "Itens no status To Do"],
-      ["Em Andamento (qtd.)", 2, "Itens em progresso"],
+      ["A Fazer (qtd.)", 6, "Itens no status To Do"],
+      ["Em Andamento (qtd.)", 3, "Itens em progresso"],
       ["Concluído (qtd.)", 20, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 66.5, "Horas apontadas até o momento"],
+      ["Horas Trabalhadas", 72.5, "Horas apontadas até o momento"],
       ["Horas Planejadas", 70, "Capacidade planejada da sprint"],
-      ["% Tempo Decorrido", "85,7%", "Calculado automaticamente"],
+      ["% Tempo Decorrido", "100,0%", "Calculado automaticamente"],
       ["Total de Itens", 29, "Soma automática"],
-      ["% A Fazer", "24,1%", "Calculado automaticamente"],
-      ["% Em Andamento", "6,9%", "Calculado automaticamente"],
+      ["% A Fazer", "20,7%", "Calculado automaticamente"],
+      ["% Em Andamento", "10,3%", "Calculado automaticamente"],
       ["% Concluído", "69,0%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "95,0%", "Calculado automaticamente"]
+      ["% Horas Utilizadas", "103,6%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"]
@@ -39,7 +39,7 @@
       ["D4", 35.0, 41, 6],
       ["D5", 23.3, 39, 15.7],
       ["D6", 11.7, 34, 22.3],
-      ["D7", 0.0, "", ""]
+      ["D7", 0.0, 30, 30]
     ],
     "Velocity": [
       ["Sprint", "Planejado", "Concluído", "Concluído c/ Atraso", "Incompleto", "Total Entregue", "% Entrega"],
@@ -47,7 +47,7 @@
       ["FCA.26.10.2", 119, 132, 0, 22.5, 154.5, "130%"],
       ["FCA.26.10.3", 80, 17, 0, 36, 53, "66%"],
       ["FCA.26.11.2", 85, 45, 0, 6, 51, "60%"],
-      ["FCA1.26.12.2", 70, 66.5, 0, 4, 70.5, "101%"]
+      ["FCA1.26.12.2", 70, 72.5, 0, 6, 78.5, "112%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -116,8 +116,8 @@
       [10431, "05: Mounters enviam a chave de acesso do documento fiscal", "Task", "Concluído", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10300, 1.0, 1.0, 0.0, "Backend", "2026-12-21 03:33", "2026-12-21 04:15", "2026-12-28 09:15", "2026-12-21", "2026-12-28 09:15", "", "", "2026-12-28 09:15", "", "", ""],
       [10432, "06: Implementação Inbound da chave de acesso", "Task", "Concluído", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10300, 0.5, 0.5, 0.0, "Backend", "2026-12-21 03:33", "2026-12-21 04:38", "2026-12-28 09:15", "2026-12-21", "2026-12-28 09:15", "", "", "2026-12-28 09:15", "", "", ""],
       [10439, "Análise e estimativa", "Task", "Concluído", "Daniel Nunes", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10300, 12.0, 12.0, 0.0, "Backend", "2026-12-21 14:23", "", "2026-12-21 14:23", "2026-12-21", "2026-12-21 14:23", "", "", "2026-12-21 14:23", "", "", ""],
-      [10446, "01: Exibir Contas do Razão sem atribuição no monitor", "Task", "Em Andamento", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10292, 9.0, 5.0, 4.0, "Backend", "2026-12-22 13:18", "2026-12-22 13:37", "", "2026-12-22", "2026-12-23 18:35", "", "", "2026-12-22 13:37", "", "", ""],
-      [10447, "02: Reconhecer a atribuição da Conta do Razão no SAP", "Task", "To do", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10292, 6.0, "", 6.0, "Backend", "2026-12-22 13:19", "", "", "2026-12-22", "2026-12-22 13:29", "", "", "2026-12-22 13:19", "", "", ""],
+      [10446, "01: Exibir Contas do Razão sem atribuição no monitor", "Task", "Revisão Técnica", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10292, 9.0, 11.0, 0.0, "Backend", "2026-12-22 13:18", "2026-12-22 13:37", "", "2026-12-22", "2026-12-28 16:20", "", "", "2026-12-28 16:20", "", "", ""],
+      [10447, "02: Reconhecer a atribuição da Conta do Razão no SAP", "Task", "Em Andamento", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10292, 6.0, "", 6.0, "Backend", "2026-12-22 13:19", "2026-12-28 16:21", "", "2026-12-22", "2026-12-28 16:21", "", "", "2026-12-28 16:21", "", "", ""],
       [10448, "03: Automatizar a revisão dos vínculos antes da exportação", "Task", "To do", "Yann Silva", "Conector 4TaxCloud Fiscal", "FCA1.26.12.2", 10292, 4.0, "", 4.0, "Backend", "2026-12-22 13:19", "", "", "2026-12-22", "2026-12-22 13:29", "", "", "2026-12-22 13:19", "", "", ""]
     ],
     "Dependencias": [
@@ -130,7 +130,8 @@
       ["2026-12-17", "FCA1.26.12.2", 70, 12, 61, 8, 1],
       ["2026-12-22", "FCA1.26.12.2", 96, 52.5, 41, 8, 3],
       ["2026-12-23", "FCA1.26.12.2", 96, 55.5, 39, 8, 4],
-      ["2026-12-28", "FCA1.26.12.2", 96, 66.5, 34, 8, 4]
+      ["2026-12-28", "FCA1.26.12.2", 96, 66.5, 34, 8, 4],
+      ["2026-12-29", "FCA1.26.12.2", 96, 72.5, 30, 8, 4]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
