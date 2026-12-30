@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T16:10:04-03:00",
+  "atualizado_em": "2026-12-30T17:03:29-03:00",
   "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
   "nao_atualizados": [],
   "removidos_ignorados": [10304, 10421, 10422, 10423, 10424, 10425, 10426],
@@ -67,8 +67,8 @@
       ["Campo", "Valor"],
       ["Impedimentos Fora da Sprint", 0],
       ["Bugs", 0],
-      ["Em Refinamento", 2],
-      ["Aguardando Homologação", 10],
+      ["Em Refinamento", 0],
+      ["Aguardando Homologação", 9],
       ["Aguardando Deploy PRD", 7]
     ],
     "Indicadores de Produto": [
@@ -162,6 +162,9 @@
     "Alertas_Status": [
       ["Chave", "Status", "Observação", "Responsável", "Data"],
       ["R4|(sem responsável)", "aberto", "", "", "2026-10-23"]
+    ],
+    "Fluxo": [
+      ["ID", "Última Movimentação", "Tipo da Movimentação", "Impedido Desde", "Impedimento Retirado Em", "Motivo", "Comentário no Impedimento", "Cita Pessoa", "Cita Data", "Triagem LT Em", "Escalado Head Em", "Revisor", "Leitura"]
     ]
   }
 }
