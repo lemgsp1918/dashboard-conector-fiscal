@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T11:14:40-03:00",
+  "atualizado_em": "2026-12-30T13:28:55-03:00",
   "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
   "nao_atualizados": [],
   "removidos_ignorados": [10304, 10421, 10422, 10423, 10424, 10425, 10426],
@@ -67,8 +67,8 @@
       ["Campo", "Valor"],
       ["Impedimentos Fora da Sprint", 0],
       ["Bugs", 0],
-      ["Em Refinamento", 1],
-      ["Aguardando Homologação", 9],
+      ["Em Refinamento", 2],
+      ["Aguardando Homologação", 10],
       ["Aguardando Deploy PRD", 7]
     ],
     "Indicadores de Produto": [
