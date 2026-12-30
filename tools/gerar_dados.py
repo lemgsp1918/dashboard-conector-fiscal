@@ -321,7 +321,7 @@ def gerar(ent, ant, base="."):
     novo_json = {
         "versao": 1, "atualizado_em": agora.isoformat(timespec="seconds"), "origem": "Azure DevOps (Conector 4TaxCloud Fiscal)",
         "nao_atualizados": sorted(set(OUTROS) - set(ent.get("indicadores", {}))) + ([] if feats or not abas["Features"][1:] else ["Features"]),
-        "removidos_ignorados": ignorados, "impedidos_desde": desde, "folgas_time": sorted(folgas), "abas": {a: abas[a] for a in ABAS}}
+        "removidos_ignorados": ignorados, "impedidos_desde": desde, "folgas_time": sorted(folgas), "abas": {a: abas[a] for a in ABAS + [x for x in ("Fluxo",) if x in abas]}}
     validar(novo_json, ant, ids)
     return novo_json
 
